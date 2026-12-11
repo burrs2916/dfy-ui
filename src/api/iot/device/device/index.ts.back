@@ -1,0 +1,64 @@
+import request from '@/config/axios'
+
+// IoT设备 VO
+export interface DeviceVO {
+  id: number // 设备ID
+  deviceKey: string // 设备唯一标识
+  deviceName: string // 设备名称
+  nickname: string // 设备备注名称
+  serialNumber: string // 设备序列号
+  picUrl: string // 设备图片URL
+  productId: number // 产品ID
+  productKey: string // 产品标识
+  deviceType: number // 设备类型
+  gatewayId: number // 网关设备ID
+  state: number // 设备状态(0-未激活 1-离线 2-在线 3-禁用)
+  onlineTime: Date // 最后上线时间
+  offlineTime: Date // 最后离线时间
+  activeTime: Date // 激活时间
+  ip: string // 设备IP
+  firmwareId: string // 固件ID
+  deviceSecret: string // 设备密钥
+  mqttClientId: string // MQTT客户端ID
+  mqttUsername: string // MQTT用户名
+  mqttPassword: string // MQTT密码
+  authType: string // 认证类型
+  latitude: number // 纬度
+  longitude: number // 经度
+  areaId: number // 地区编码
+  address: string // 详细地址
+  config: string // 设备配置(JSON格式)
+}
+
+// IoT设备 API
+export const DeviceApi = {
+  // 查询IoT设备分页
+  getDevicePage: async (params: any) => {
+    return await request.get({ url: `/iot/device/page`, params })
+  },
+
+  // 查询IoT设备详情
+  getDevice: async (id: number) => {
+    return await request.get({ url: `/iot/device/get?id=` + id })
+  },
+
+  // 新增IoT设备
+  createDevice: async (data: DeviceVO) => {
+    return await request.post({ url: `/iot/device/create`, data })
+  },
+
+  // 修改IoT设备
+  updateDevice: async (data: DeviceVO) => {
+    return await request.put({ url: `/iot/device/update`, data })
+  },
+
+  // 删除IoT设备
+  deleteDevice: async (id: number) => {
+    return await request.delete({ url: `/iot/device/delete?id=` + id })
+  },
+
+  // 导出IoT设备 Excel
+  exportDevice: async (params) => {
+    return await request.download({ url: `/iot/device/export-excel`, params })
+  }
+}

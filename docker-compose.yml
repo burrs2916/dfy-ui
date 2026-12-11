@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  nginx:
+    image: nginx:1.28.0-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dist-prod:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    restart: always

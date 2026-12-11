@@ -1,0 +1,21 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+/dist*
+pnpm-debug
+auto-*.d.ts
+.idea
+.history
+
+# 地图数据 1.9G（6100 个 GeoJSON，运行时资源，Release 单独发布）
+public/geo/
+
+# 构建产物
+node_modules/
+dist/
+dist-prod/
+
+# 开发文档/工作日志
+doc/
+README-IOT-PLUGIN.md
