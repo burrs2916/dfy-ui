@@ -14,9 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # pnpm 10：lockfileVersion 9.0 + pnpm-workspace.yaml（ignoredBuiltDependencies）均需 9/10
       - uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 10
 
       - uses: actions/setup-node@v4
         with:
@@ -48,9 +49,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # pnpm 10：lockfileVersion 9.0 + pnpm-workspace.yaml（ignoredBuiltDependencies）均需 9/10
       - uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 10
 
       - uses: actions/setup-node@v4
         with:
